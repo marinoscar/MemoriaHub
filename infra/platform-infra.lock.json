@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-next.29",
+  "version": "0.1.0-next.47",
   "identity": {
     "cliName": "memoriahub",
     "envPrefix": "MEMORIAHUB_",
@@ -15,7 +15,7 @@
         "infra/compose/dev.compose.yml": "5c289ee8d21b816550c677b3dc35de37c7a8a7033bbd3a2b0c7c2b477825d07c",
         "infra/compose/devdb.compose.yml": "3eb626711e6a4cd68178fe09ed8449c10c9c862782f1797891ad2a61bf9f6441",
         "infra/compose/prod.compose.yml": "027ca7b6c38af5c056a465d849af205528f78a3c2ebc6a57b7a8534877125e6a",
-        "infra/compose/vps.compose.yml": "0f1cf995d83c6184a886a9b6500500e96ded567e88246f192593e26bc6ede0fd",
+        "infra/compose/vps.compose.yml": "49853f09cb2f7c30aee35ecb7e73036f5620139e034f927502d18adea86c4096",
         "infra/compose/worker.compose.yml": "19e0fc305e43f0480d06960c68a832380d0a2895b2e2f370e3b1cc7ce1898ddd",
         "infra/compose/worker.build.compose.yml": "8675ce8b0dfb5e8de057d9fed224bea918abfebf6c856d8c643156baf28c27d8",
         "infra/compose/test.compose.yml": "79bce51e7e427297b57e9c95eba579010041cb4988eba33780f1537762415b1a",
@@ -28,16 +28,17 @@
     "nginx": {
       "files": {
         "infra/nginx/nginx.conf": "e9543d3d1e83781be09f4d3a7e2bb2e9340a10aef55d429edcd6a658e82bb119",
-        "infra/nginx/csp.conf": "fd5518cd235b9b400599758c579404886e5a588b503004bf700d24fc3c3902b4",
-        "infra/nginx/csp.dev.conf": "36d6d4ac04e950e53a990ef445cd5fd080646836f364d8d8ff4a6c7f89563f85",
-        "infra/nginx/platform/security-headers.conf": "1a390bbd1562e92f7a73b3c8b55387a3a73de3fa1a35907b3bd1f6bda88011ca",
+        "infra/nginx/csp.conf": "2d4f1c07186048e4d65f9f45f4fa0eb3a0527a0e27335be3a3355dd9bfdf30d3",
+        "infra/nginx/csp.dev.conf": "7e4c79f449005c86b7c51282116ff75b6e003cd4e26e64f21aaaed8b013e9f06",
+        "infra/nginx/platform/security-headers.conf": "0beb0dfec1aab5c0215ff916b3ac0c26c318cd2da278673f5806b4f40d5ae3c1",
         "infra/nginx/platform/sse-proxy.conf": "09d146b21acf14a29c8b5b4341b764d23c9be8319ff5d02359bd2c6d0d1cabe0",
-        "infra/nginx/platform/android-app.conf": "f8afebca96460e907d25586cb3fa7754adf82e6e1088cfc1c4a3ac099fe1962e"
+        "infra/nginx/platform/android-app.conf": "f8afebca96460e907d25586cb3fa7754adf82e6e1088cfc1c4a3ac099fe1962e",
+        "infra/nginx/platform/oauth-server.conf": "fc534625b15271b3fc309dbcd678c9bd44874bbbac3f9c1895838c90e1f9c74c"
       }
     },
     "env": {
       "files": {
-        "infra/compose/.env.example": "bbda312a7259b0dc46aafe80b6d850be13408f9aff64676208d7af243fbcb13d",
+        "infra/compose/.env.example": "6856563969548cb5ac602478eedf3bcdd9ef5346ae091169e31b87195119292a",
         "infra/compose/.env.worker.example": "af78299cba0a9c90efac1daca2b385e2f4237684a83f2e3fb3dc8e8116893a5c"
       }
     },
