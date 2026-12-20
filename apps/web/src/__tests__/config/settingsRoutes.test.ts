@@ -92,6 +92,8 @@ const ENFORCED_ADMIN_PERMISSIONS: Record<string, string> = {
   '/admin/settings/webhooks': 'system_webhooks:read', // admin-webhooks.controller (GET admin/webhooks)
   // RETRO-H2 (#596): platform exports service (ORG_DATA_EXPORT_PERMISSION for `org-data`).
   '/admin/settings/data-export': 'org_members:read',
+  // #741: platform software-update controller (SOFTWARE_UPDATE_PERMISSIONS; GET admin/software-update).
+  '/admin/settings/software-update': 'software_update:read',
 };
 
 describe('settings routes against the registries', () => {

@@ -52,6 +52,7 @@ import { setupGuideSettingsPage } from '@marinoscar/platform-web/onboarding/ui';
 import { identityAdminSections } from '@marinoscar/platform-web/identity/ui';
 import { jobsAdminSections } from '@marinoscar/platform-web/jobs/ui';
 import { dbBackupAdminSections } from '@marinoscar/platform-web/db-backup/ui';
+import { softwareUpdateAdminSections } from '@marinoscar/platform-web/software-update/ui';
 // RETRO-T2 (#625): the telemetry slice's three cards (data only; no page reaches the main chunk).
 import { telemetryAdminCards } from '@marinoscar/platform-web/telemetry/ui';
 import { webhooksAdminSections } from '@marinoscar/platform-web/webhooks/ui';
@@ -372,6 +373,10 @@ export const ADMIN_SECTIONS: AdminSectionDef[] = [
         path: '/admin/settings/data-export',
         permission: 'org_members:read',
       },
+      // #741: the packaged Software update card, appended. `software_update:read` is the exact
+      // string `GET /api/admin/software-update` enforces; starting, checking and cancelling an
+      // update need `software_update:write`, gated inside the page.
+      ...softwareUpdateAdminSections.operations,
     ],
   },
   // RETRO-H1 (#591). `Danger Zone`, PINNED LAST: the one documented exception to
