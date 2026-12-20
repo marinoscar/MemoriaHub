@@ -31,7 +31,8 @@ import { memoriaHubCircleContentRemovalHook } from './user-removal.hook';
 // passed: MemoriaHub does not mount the sharing slice (circles become groups in Epic I).
 //
 // `factoryReset.keepJobsReferencedBy`: a database backup run's job survives the reset's
-// first step, as the page promises ("Database backups, their files and their jobs").
+// first step, as the page promises ("Database backups, their files and their jobs"). A software
+// update run's job survives it too (#741): an update run is deployment history, kept by the reset.
 //
 // `txTimeoutMs`: the reset's `memoriahub.content` step deletes every media item and circle
 // of a library (tens of thousands of rows with HNSW-indexed embeddings) in one transaction;
@@ -47,6 +48,11 @@ export const userDataModule = UserDataModule.forRoot({
   imports: [UserDataHostModule],
   datamodel: composedSchemaDatamodel(__dirname),
   userRemovalHooks: [memoriaHubCircleContentRemovalHook],
-  factoryReset: { keepJobsReferencedBy: [{ model: 'DatabaseBackupRun', field: 'jobId' }] },
+  factoryReset: {
+    keepJobsReferencedBy: [
+      { model: 'DatabaseBackupRun', field: 'jobId' },
+      { model: 'SoftwareUpdateRun', field: 'jobId' },
+    ],
+  },
   txTimeoutMs: USER_DATA_TX_TIMEOUT_MS,
 });

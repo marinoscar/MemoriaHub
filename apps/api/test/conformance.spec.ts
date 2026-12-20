@@ -71,7 +71,7 @@
 // =============================================================================
 
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import { permissionRegistry, roleRegistry, userOwnedModelRegistry } from '@marinoscar/platform-api/core';
 
@@ -139,7 +139,8 @@ const REPO_ROOT = join(__dirname, '..', '..', '..');
 // alerts suite requires the one-open-incident index of migration `0040_add_alerts` on it.
 const PLATFORM_RAW_SQL_INDEX_NAMES: string[] = (
   JSON.parse(
-    readFileSync(join(REPO_ROOT, 'node_modules', '@marinoscar', 'platform-db', 'raw-sql-indexes.json'), 'utf8'),
+    // Resolved, not joined onto the root: npm may install the package under apps/api/node_modules.
+    readFileSync(join(dirname(require.resolve('@marinoscar/platform-db/package.json')), 'raw-sql-indexes.json'), 'utf8'),
   ) as { indexes: { name: string }[] }
 ).indexes.map((index) => index.name);
 

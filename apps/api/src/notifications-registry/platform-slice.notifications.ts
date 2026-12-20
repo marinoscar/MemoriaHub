@@ -89,3 +89,9 @@ export const DB_BACKUP_NOTIFICATIONS: readonly NotificationRegistration[] = [
     browserTemplate: restoreCompletedBrowserTemplate,
   },
 ];
+
+// SOFTWARE UPDATE (#741): `software_update.succeeded` and `software_update.failed`,
+// browser only, to the administrator who started the update. The slice owns the
+// keys and the templates; they are re-exported here so every platform slice's
+// events are listed in one place.
+export { SOFTWARE_UPDATE_NOTIFICATIONS } from '@marinoscar/platform-api/software-update';

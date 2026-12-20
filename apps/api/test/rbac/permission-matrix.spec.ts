@@ -135,6 +135,13 @@ const NEW_PLATFORM_PERMISSIONS = [
   'webhooks:write',
   // sharing:admin and sharing:write replace shares:manage_any / shares:manage (RETRO_I4 below).
   'sharing:read',
+  // The identity slice's OAuth client administration (platform next.35, registered with the
+  // identity slice whether or not the OAuth server is mounted): system scope, admin only.
+  'oauth_clients:read',
+  'oauth_clients:write',
+  // The software-update slice (#741): system scope, admin only.
+  'software_update:read',
+  'software_update:write',
 ];
 
 /**

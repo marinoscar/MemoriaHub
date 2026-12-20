@@ -184,6 +184,9 @@ export const MEMORIAHUB_USER_DATA_MODELS: readonly UserDataModelHint<Prisma.Mode
   { model: 'AndroidAppRelease', factoryReset: 'keep', summary: 'Android app releases and their APK files' },
   // The pre-slice table, frozen since RETRO-D5 (#586) copied its rows into `android_app_releases`.
   { model: 'MhLegacyAndroidAppRelease', factoryReset: 'keep', summary: 'Android app releases from before the platform slice' },
+  // #741: an update run is deployment history (who updated what, when, and how it ended).
+  // Its `requested_by_id` is SetNull (the platform's actor entry), so it never blocks a user deletion.
+  { model: 'SoftwareUpdateRun', factoryReset: 'keep', summary: 'Software update history' },
 ];
 
 registerUserDataModels<Prisma.ModelName>(MEMORIAHUB_USER_DATA_MODELS);

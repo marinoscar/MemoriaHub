@@ -319,6 +319,26 @@
       "scope": "system"
     },
     {
+      "name": "oauth_clients:read",
+      "description": "View OAuth clients",
+      "scope": "system"
+    },
+    {
+      "name": "oauth_clients:write",
+      "description": "Manage OAuth clients: pre-register, edit, disable, rotate secrets, delete",
+      "scope": "system"
+    },
+    {
+      "name": "software_update:read",
+      "description": "View the deployed version, the latest update check and update runs",
+      "scope": "system"
+    },
+    {
+      "name": "software_update:write",
+      "description": "Check for updates, update the deployed application and cancel an update",
+      "scope": "system"
+    },
+    {
       "name": "media:read",
       "description": "Read own media items",
       "scope": "org"
@@ -425,6 +445,10 @@
       "system_webhooks:write",
       "alerts:read",
       "alerts:write",
+      "oauth_clients:read",
+      "oauth_clients:write",
+      "software_update:read",
+      "software_update:write",
       "media:read_any",
       "media:write_any",
       "media:delete_any",

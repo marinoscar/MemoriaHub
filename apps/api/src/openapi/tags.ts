@@ -508,6 +508,15 @@ export const TAG_GROUPS: OpenApiTagGroup[] = [
           'database restore with its two rollback modes. Backs up the database, not media files.',
       },
       {
+        // The platform software-update slice (#741); the tag name is the slice's own.
+        name: 'Software Update',
+        description:
+          'Update the deployed application (`/api/admin/software-update`). `POST /runs` records a run and hands a ' +
+          'signed request to the host update runner (`memoriahub deploy runner`); poll `GET /runs/:id` and ' +
+          '`GET /runs/:id/events` (readable in maintenance mode). One update at a time (`409 SOFTWARE_UPDATE_ACTIVE`). ' +
+          '"Back up first" uses the database backup slice. `software_update:read` and `software_update:write` (Admin only).',
+      },
+      {
         name: 'Admin: Workflows',
         description: 'Cross-circle workflow oversight: stats, every workflow and run, force-disable, force-cancel.',
       },

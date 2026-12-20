@@ -55,6 +55,7 @@ import { credentialsModules } from './platform/credentials/credentials.config';
 import { hostCoreModule } from './platform/host-core.config';
 import { aboutModule } from './platform/about/about.config';
 import { dbBackupModule } from './platform/db-backup/db-backup.config';
+import { softwareUpdateModule } from './platform/software-update/software-update.config';
 import { StorageConfigModule, storageModule } from './platform/storage/storage.config';
 import { LocalStorageDownloadModule } from './platform-extensions/storage/local-storage-download.module';
 import { telemetryModule } from './platform/telemetry/telemetry.config';
@@ -192,6 +193,10 @@ import { AppSystemSettingsService } from './platform/settings/app-system-setting
     // Database backup and restore (RETRO-D4, #580): @marinoscar/platform-api/db-backup, with
     // MemoriaHub's restore gate, carry-over and legacy prefix (app-registrations/db-backup.ts).
     dbBackupModule,
+    // Software update (#741): @marinoscar/platform-api/software-update. Update the deployed
+    // app from Administration (`/api/admin/software-update`, `software_update:read|write`);
+    // "Back up first" runs through the db-backup slice above (platform/software-update/).
+    softwareUpdateModule,
     MediaSyncModule,
     // Android companion (RETRO-D5, #586): @marinoscar/platform-api/android-app. Trusted apps,
     // assetlinks.json, hosted APK releases, the `android_app` channel sender and the
