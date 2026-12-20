@@ -67,3 +67,13 @@ The conformance suite needs Docker (`docker compose config`) and an nginx binary
 ## Deploying with the CLI
 
 `memoriahub deploy install` and `memoriahub deploy update` (CLI 1.4.0) run the platform deploy pipeline with MemoriaHub's steps (`database-extensions`, `compreface-healthy`) and checks (`pgvector-available`, `models-dir`); run `memoriahub deploy doctor` first. Defaults match the old `infra/deploy/install.sh`: root `/opt/infra/apps/memoriahub`, host port 8328, domain `memoriahub.marin.cr`; override with `--root`, `--port`, `--domain` or `MEMORIAHUB_HOME`, `MEMORIAHUB_PORT`, `MEMORIAHUB_DOMAIN`. Reference: [apps/cli/README.md](../../apps/cli/README.md#deploying-a-server-memoriahub-deploy). `infra/deploy/install.sh` and `update.sh` are kept as a fallback until a first production deploy with the CLI has been verified.
+
+## Updating from the admin UI
+
+Administration → Software update (`/admin/settings/software-update`, `software_update:read`; starting, checking and cancelling need `software_update:write`) updates the deployed application without a shell. It is the platform software-update slice (platform 0.1.0-next.47, issue #741), mounted in `apps/api/src/platform/software-update/`. The API never runs the update itself: it writes a signed request into `<root>/update-spool/requests`, and a host runner applies it with `memoriahub deploy update`, reporting progress the page follows through the API restart.
+
+- `memoriahub deploy install` and `memoriahub deploy update` install or refresh the host runner (the `update-runner` step) and provision `UPDATE_RUNNER_SECRET` and the `update-spool` mount. When the CLI cannot become root without a password, the step is skipped and prints the command to run once from the deployment folder as the user who deploys: `sudo env "PATH=$PATH" memoriahub deploy runner install --root <root>`.
+- `memoriahub deploy runner status` checks the runner: the systemd units, the user they run as and the latest runs. Until it is installed the page shows the runner as missing, with the same install command.
+- "Back up first" takes a database backup through the db-backup slice (the same runner as `POST /api/admin/db-backup/runs`, to the storage provider configured at `/admin/settings/db-backup`) before the update starts, and the update waits for it. It is unavailable while the backup storage is not usable.
+
+`memoriahub deploy uninstall` removes the runner units. Spec: the platform's `docs/specs/software-update.md`; operator procedure (install, rotate the secret, recover, roll back): its `docs/runbooks/software-update.md`.

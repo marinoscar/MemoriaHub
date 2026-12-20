@@ -80,6 +80,8 @@ const GroupDetailPage = lazy(() =>
 );
 const LegacyCircleRedirect = lazy(() => import('./pages/LegacyCircleRedirect'));
 const DbBackupPage = lazy(() => import('./platform/db-backup/DbBackupPage'));
+// #741: the platform software-update slice's admin page (update wizard, live progress, history).
+const SoftwareUpdatePage = lazy(() => import('@marinoscar/platform-web/software-update/ui'));
 // RETRO-H1 (#591): the platform user-data slice's two pages. The Danger Zone deletes the
 // caller's own data (`/api/user-data/*`, `user_settings:write`, every role); the factory
 // reset wipes the deployment (`system:factory_reset`, Admin only).
@@ -601,6 +603,17 @@ function AppRoutes() {
                   element={
                     <RequirePermission permission="db_backup:read" fallback={<Navigate to="/" replace />}>
                       <DbBackupPage />
+                    </RequirePermission>
+                  }
+                />
+                {/* #741. `software_update:read`, the exact string `GET /api/admin/software-update`
+                    enforces. The page gates its write controls on `software_update:write`; the
+                    route gate is about reachability. */}
+                <Route
+                  path="/admin/settings/software-update"
+                  element={
+                    <RequirePermission permission="software_update:read" fallback={<Navigate to="/" replace />}>
+                      <SoftwareUpdatePage />
                     </RequirePermission>
                   }
                 />

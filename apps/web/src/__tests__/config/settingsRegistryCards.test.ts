@@ -70,6 +70,7 @@ const EXPECTED_ADMIN: Expected = [
     { path: "/admin/settings/alerts", permission: "alerts:read", feature: undefined },
     { path: "/admin/settings/webhooks", permission: "system_webhooks:read", feature: undefined },
     { path: "/admin/settings/data-export", permission: "org_members:read", feature: undefined },
+    { path: "/admin/settings/software-update", permission: "software_update:read", feature: undefined },
   ] },
   { section: "Danger Zone", cards: [
     { path: "/admin/settings/factory-reset", permission: "system:factory_reset", feature: undefined },

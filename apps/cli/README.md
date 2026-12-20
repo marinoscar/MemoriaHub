@@ -291,6 +291,8 @@ Known limitation: the platform's `login`/`config`/`api` keep their config under 
 
 Defaults of the old installer are preserved for `deploy install`: `--root /opt/infra/apps/memoriahub`, `--port 8328`, `--domain memoriahub.marin.cr` (the output says so when they apply). `MEMORIAHUB_HOME`, `MEMORIAHUB_PORT`, `MEMORIAHUB_DOMAIN`, `MEMORIAHUB_REF` and `MEMORIAHUB_REPO` map to `--root`, `--port`, `--domain`, `--ref` and `--repo`; `deploy update --no-cache` and `--skip-proxy` are native flags. The deploy versions `apps/api`, `apps/web` and `packages/shared`, never `apps/cli`. APK releases stay `memoriahub android release`; `deploy` has no `--with-android`.
 
+**Updating from the admin UI** (CLI 1.6.3, platform 0.1.0-next.47): `deploy install` and `deploy update` also install or refresh the host update runner that applies the updates requested at Administration → Software update; `memoriahub deploy runner status` checks it (`deploy runner install|uninstall` manage the units by hand, as root). "Back up first" on that page takes a database backup through the db-backup slice. See [Updating from the admin UI](../../docs/deployment/vps.md#updating-from-the-admin-ui).
+
 ### Full command reference
 
 | Command | Flags | Description | Menu equivalent |

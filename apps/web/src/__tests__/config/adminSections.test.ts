@@ -92,8 +92,8 @@ describe('adminSections', () => {
       const broadcasts = operations.cards.find((card) => card.title === 'Broadcasts');
       // RETRO-B1 (#597) appends Maintenance and About after it, RETRO-T2 (#625) the three telemetry
       // cards, RETRO-H5 (#609) the Alerts card, RETRO-H4 (#603) the Webhooks card, RETRO-H2 (#596)
-      // the organization data export card.
-      expect(operations.cards.slice(-8).map((card) => card.title)).toEqual([
+      // the organization data export card, #741 the Software update card.
+      expect(operations.cards.slice(-9).map((card) => card.title)).toEqual([
         'Maintenance',
         'About',
         'Telemetry',
@@ -102,6 +102,7 @@ describe('adminSections', () => {
         'Alerts',
         'Webhooks',
         'Organization data export',
+        'Software update',
       ]);
       expect(broadcasts).toMatchObject({
         title: 'Broadcasts',
@@ -134,8 +135,9 @@ describe('adminSections', () => {
   describe('Webhooks card (RETRO-H4, #603)', () => {
     it('appends the packaged system card to Operations (before the data export card), gated on system_webhooks:read', () => {
       const operations = ADMIN_SECTIONS.find((section) => section.label === 'Operations')!;
-      // Followed only by the organization data export card (RETRO-H2, #596).
-      expect(operations.cards.at(-2)).toMatchObject({
+      // Followed only by the organization data export card (RETRO-H2, #596) and the Software
+      // update card (#741).
+      expect(operations.cards.at(-3)).toMatchObject({
         path: '/admin/settings/webhooks',
         permission: 'system_webhooks:read',
       });
@@ -299,7 +301,7 @@ describe('adminSections', () => {
   });
 
   describe('organization data export card (RETRO-H2, #596)', () => {
-    it('is appended last to Operations, after Webhooks, on org_members:read, with no feature gate', () => {
+    it('is appended to Operations, after Webhooks, on org_members:read, with no feature gate', () => {
       const operations = ADMIN_SECTIONS.find((section) => section.label === 'Operations')!;
       const index = operations.cards.findIndex((card) => card.path === '/admin/settings/data-export');
       expect(operations.cards[index - 1]?.path).toBe('/admin/settings/webhooks');
@@ -312,6 +314,27 @@ describe('adminSections', () => {
         sections.flatMap((section) => section.cards.map((card) => card.title));
       expect(titles(visibleAdminSections(allowOnly('org_members:read')))).toContain('Organization data export');
       expect(titles(visibleAdminSections(allowOnly('alerts:read')))).not.toContain('Organization data export');
+    });
+  });
+
+  describe('software update card (#741)', () => {
+    it('is appended last to Operations, after Organization data export, on software_update:read, with no feature gate', () => {
+      const operations = ADMIN_SECTIONS.find((section) => section.label === 'Operations')!;
+      const index = operations.cards.findIndex((card) => card.path === '/admin/settings/software-update');
+      expect(index).toBe(operations.cards.length - 1);
+      expect(operations.cards[index - 1]?.path).toBe('/admin/settings/data-export');
+      const card = operations.cards[index]!;
+      expect([card.permission, card.feature]).toEqual(['software_update:read', undefined]);
+    });
+
+    it('is visible to a software_update:read holder and hidden otherwise', () => {
+      const titles = (sections: ReturnType<typeof visibleAdminSections>) =>
+        sections.flatMap((section) => section.cards.map((card) => card.title));
+      const card = ADMIN_SECTIONS.flatMap((section) => section.cards).find(
+        (c) => c.path === '/admin/settings/software-update',
+      )!;
+      expect(titles(visibleAdminSections(allowOnly('software_update:read')))).toContain(card.title);
+      expect(titles(visibleAdminSections(allowOnly('db_backup:read')))).not.toContain(card.title);
     });
   });
 

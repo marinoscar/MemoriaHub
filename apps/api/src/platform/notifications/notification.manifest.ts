@@ -57,6 +57,7 @@ import {
 import {
   DB_BACKUP_NOTIFICATIONS,
   IDENTITY_NOTIFICATIONS,
+  SOFTWARE_UPDATE_NOTIFICATIONS,
 } from '../../notifications-registry/platform-slice.notifications';
 import { EXPORTS_NOTIFICATIONS } from '../../notifications-registry/exports.notifications';
 
@@ -121,6 +122,9 @@ const GROUPS: readonly (readonly NotificationRegistration[])[] = [
   // The exports slice's two events (RETRO-H2, #596): `export.ready` / `export.failed`, to the
   // user who asked for the export; bell and Web Push, linking to `/settings/data-export`.
   EXPORTS_NOTIFICATIONS,
+  // The software-update slice's two events (#741): `software_update.succeeded` /
+  // `software_update.failed`, browser only, to the administrator who started the update.
+  SOFTWARE_UPDATE_NOTIFICATIONS,
 ];
 
 // Their email templates (idempotent), bound before the events are registered.

@@ -32,13 +32,14 @@
 //                 sharing:write (org: contributor, org_admin), groups:admin, sharing:admin (org:
 //                 org_admin; a system `admin` holds them through the `org_admin` role the identity
 //                 slice gives it on the default organization) (RETRO-I1, #562)
+//   - `software-update`  software_update:read|write (system, admin) (#741)
 
 import type { PlatformPermissionOptions } from '@marinoscar/platform-api/manifest';
 
 import { MEMORIAHUB_PERMISSIONS } from './memoriahub-permissions';
 
 export const PLATFORM_PERMISSION_OPTIONS: PlatformPermissionOptions = {
-  slices: ['identity', 'settings', 'jobs', 'nodes', 'db-backup', 'ai', 'telemetry', 'notifications', 'alerts', 'user-data', 'webhooks', 'sharing', 'storage'],
+  slices: ['identity', 'settings', 'jobs', 'nodes', 'db-backup', 'ai', 'telemetry', 'notifications', 'alerts', 'user-data', 'webhooks', 'sharing', 'storage', 'software-update'],
   app: {
     roles: [],
     permissions: [MEMORIAHUB_PERMISSIONS],

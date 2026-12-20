@@ -798,9 +798,21 @@
       "originId": "platform:0042_add_storage_migrations",
       "sha256": "8d37841523a5b4737379df567d5ad3feb37abb0f29dcef416cd34f20167ba181",
       "since": "1.0.0"
+    },
+    {
+      "localDir": "20261220134628_add_oauth_server",
+      "originId": "platform:0043_add_oauth_server",
+      "sha256": "cc1c32e853e0b559f27cdd2049862f3c5d7062a65506207b20fd3c24f1147d3e",
+      "since": "1.0.0"
+    },
+    {
+      "localDir": "20261220134629_add_software_update_runs",
+      "originId": "platform:0044_add_software_update_runs",
+      "sha256": "ce7257ad6313fea94b72e65e00298e805fdf5d985f1d87e2830d378fdf3b0c62",
+      "since": "1.0.0"
     }
   ],
-  "platformVersion": "0.1.0-next.27",
+  "platformVersion": "0.1.0-next.47",
   "rawSqlIndexes": [
     {
       "definition": "CREATE INDEX faces_embedding_vec_archive_hnsw_idx ON public.faces USING hnsw (embedding_vec vector_cosine_ops) WHERE ((person_id IS NULL) AND (hidden_at IS NOT NULL))",
